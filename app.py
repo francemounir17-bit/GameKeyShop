@@ -133,6 +133,9 @@ def init_db():
                 ]
             )
 
+# === FIX: Ensure tables exist on app startup (for gunicorn/render) ===
+init_db()
+
 # ── Utilities ─────────────────────────────────────────────────────────────
 _CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
@@ -1699,7 +1702,7 @@ def admin_panel():
         </tr>"""
 
     if not rows:
-        rows = '<tr><td colspan="10" style="text-align:center;padding:3rem;color:var(--t3)">No orders yet.</td></tr>'
+        rows = '<td><td colspan="10" style="text-align:center;padding:3rem;color:var(--t3)">No orders yet.{% endif %}'
 
     pending_badge = f' <span style="background:var(--amber);color:var(--void);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:900;margin-left:.4rem">{pending_count}</span>' if pending_count else ""
 
@@ -1800,10 +1803,12 @@ tbody tr:last-child td{{border-bottom:none}}
       </div>
       <div style="overflow-x:auto">
         <table>
-          <thead><tr>
-            <th>Order ID</th><th>Email</th><th>Product</th><th style="text-align:center">Qty</th>
-            <th>Total</th><th>Status</th><th>Receipt</th><th>Key</th><th>Actions</th><th>Date</th>
-          </tr></thead>
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Email</th><th>Product</th><th style="text-align:center">Qty</th>
+              <th>Total</th><th>Status</th><th>Receipt</th><th>Key</th><th>Actions</th><th>Date</th>
+            </tr>
+          </thead>
           <tbody>{rows}</tbody>
         </table>
       </div>
@@ -1910,7 +1915,7 @@ def e500(_):
 #  ENTRY POINT
 # ══════════════════════════════════════════════════════════════════════════
 if __name__ == "__main__":
-    init_db()
+    # Database already initialized at module level, but safe to call again
     port  = int(os.environ.get("PORT", 5000))
     debug = os.environ.get("FLASK_DEBUG", "0") == "1"
     print(f"""
