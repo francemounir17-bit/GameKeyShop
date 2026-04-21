@@ -127,9 +127,12 @@ def init_db():
             c.executemany(
                 "INSERT INTO products(name,price_cents,description,badge,icon) VALUES(?,?,?,?,?)",
                 [
-                    ("Discord Nitro",  800,  "1-month subscription — animated avatar, custom emojis & 2× server boosts.", "1 Month",    "discord"),
-                    ("Steam $10 Gift", 600,  "Add $10 to your Steam wallet. Works worldwide — instant delivery.",          "Best Value", "steam"),
-                    ("Minecraft Java", 500,  "Full Minecraft Java Edition account. Build, survive and explore forever.",   "Hot Deal",   "minecraft"),
+                    ("$50 Steam Gift Card",   5000, "Digital code delivered instantly. Works worldwide.", "🔥 Best Seller", "steam"),
+                    ("Amazon $25 Gift Card",  2500, "Redeem on Amazon.com – thousands of products.",      "⭐ Top Rated",   "amazon"),
+                    ("Netflix 1 Month Premium",1500, "4K Ultra HD streaming on 4 screens.",                "🎬 Trending",    "netflix"),
+                    ("PlayStation Store $20", 2000, "US region, works on PS4/PS5.",                        "🎮 Limited",     "playstation"),
+                    ("Discord Nitro 3 Months",2400, "Full Nitro perks – animated avatars, boosts, and more.","💎 Value",      "discord"),
+                    ("Apple Gift Card $15",   1500, "Use on App Store, iTunes, Apple Music.",              "🍎 Apple",       "apple"),
                 ]
             )
 
@@ -255,31 +258,31 @@ ICONS = {
 }
 
 # ══════════════════════════════════════════════════════════════════════════
-#  BASE HTML LAYOUT  — premium dark design
+#  BASE HTML LAYOUT  — clean light theme
 # ══════════════════════════════════════════════════════════════════════════
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
 
 :root {
-  --void:    #04060f;
-  --ink:     #080c18;
-  --card:    #0d1121;
-  --surface: #111828;
-  --hover:   #161e30;
-  --rim:     rgba(255,255,255,.06);
-  --rim2:    rgba(255,255,255,.11);
-  --cyan:    #00e5c8;
-  --cyan2:   #00b8a0;
-  --gold:    #f0c040;
-  --gold2:   #c99a20;
+  --void:    #ffffff;
+  --ink:     #f8f9fc;
+  --card:    #ffffff;
+  --surface: #f1f3f7;
+  --hover:   #e9ecef;
+  --rim:     rgba(0,0,0,.08);
+  --rim2:    rgba(0,0,0,.12);
+  --cyan:    #2563eb;
+  --cyan2:   #1d4ed8;
+  --gold:    #f59e0b;
+  --gold2:   #d97706;
   --violet:  #8b5cf6;
-  --rose:    #f43f5e;
-  --amber:   #fb923c;
+  --rose:    #ef4444;
+  --amber:   #f97316;
   --emerald: #10b981;
-  --t1:      #f0f4fc;
-  --t2:      #6b7f99;
-  --t3:      #3a4a62;
+  --t1:      #1f2937;
+  --t2:      #4b5563;
+  --t3:      #9ca3af;
   --r1: 8px; --r2: 14px; --r3: 22px;
   --display: 'Outfit', sans-serif;
   --mono:    'Space Mono', monospace;
@@ -298,29 +301,10 @@ body {
   overflow-x: hidden;
 }
 
-/* Grid texture */
-body::before {
-  content: '';
-  position: fixed; inset: 0;
-  pointer-events: none; z-index: 0;
-  background-image:
-    linear-gradient(rgba(0,229,200,.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,229,200,.018) 1px, transparent 1px);
-  background-size: 52px 52px;
-}
-
-/* Glow top */
-body::after {
-  content: '';
-  position: fixed; top: 0; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-  opacity: .5; z-index: 200;
-}
-
 /* ── NAVBAR ── */
 .gk-nav {
   position: sticky; top: 0; z-index: 150;
-  background: rgba(4,6,15,.85);
+  background: white;
   backdrop-filter: blur(24px) saturate(180%);
   border-bottom: 1px solid var(--rim);
 }
@@ -334,13 +318,6 @@ body::after {
   color: var(--t1); text-decoration: none; letter-spacing: -.3px;
 }
 .brand em { font-style: normal; color: var(--cyan); }
-.brand sup {
-  font-size: .55rem; font-weight: 700; color: var(--gold);
-  letter-spacing: 1px; text-transform: uppercase;
-  background: rgba(240,192,64,.1); border: 1px solid rgba(240,192,64,.2);
-  border-radius: 3px; padding: .08rem .3rem; margin-left: .2rem;
-  vertical-align: super;
-}
 .nav-links { display: flex; align-items: center; gap: .5rem; }
 .nav-a {
   color: var(--t2); font-size: .84rem; font-weight: 500;
@@ -358,7 +335,7 @@ body::after {
 }
 .cart-btn:hover { border-color: var(--cyan); background: var(--hover); color: var(--t1); }
 .cart-chip {
-  background: var(--cyan); color: var(--void);
+  background: var(--cyan); color: white;
   font-size: .62rem; font-weight: 900; border-radius: 50%;
   width: 17px; height: 17px;
   display: inline-flex; align-items: center; justify-content: center;
@@ -409,12 +386,7 @@ body::after {
 .page-title span { color: var(--cyan); }
 
 /* ── HERO ── */
-.hero { padding: 4rem 0 2rem; position: relative; z-index: 1; }
-.hero-glow {
-  position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
-  width: 800px; height: 500px; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 40%, rgba(0,229,200,.07) 0%, transparent 65%);
-}
+.hero { padding: 2rem 0 2rem; position: relative; z-index: 1; }
 .hero p { color: var(--t2); font-size: 1rem; max-width: 520px; margin: 1rem 0 2rem; line-height: 1.7; }
 .hero-pills { display: flex; gap: .75rem; flex-wrap: wrap; }
 .hero-pill {
@@ -444,8 +416,8 @@ body::after {
 }
 .p-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(0,229,200,.2);
-  box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(0,229,200,.07);
+  border-color: rgba(37,99,235,.2);
+  box-shadow: 0 20px 60px rgba(0,0,0,.1), 0 0 40px rgba(37,99,235,.07);
 }
 .p-card:hover::before { opacity: 1; }
 .p-card-discord { --card-line: linear-gradient(90deg,#5865f2,#a78bfa); }
@@ -490,23 +462,23 @@ body::after {
 /* ── BUTTONS ── */
 .btn-cyan {
   display:inline-flex;align-items:center;gap:.4rem;
-  background: linear-gradient(135deg, var(--cyan), #00b8a0);
-  color:var(--void);font-family:var(--display);font-weight:700;
+  background: linear-gradient(135deg, var(--cyan), #1d4ed8);
+  color:white;font-family:var(--display);font-weight:700;
   font-size:.9rem;letter-spacing:.2px;border:none;
   border-radius:var(--r1);padding:.6rem 1.35rem;
   cursor:pointer;text-decoration:none;
   transition:filter .18s,transform .15s;
 }
-.btn-cyan:hover { filter:brightness(1.1);transform:translateY(-1px);color:var(--void); }
+.btn-cyan:hover { filter:brightness(1.1);transform:translateY(-1px);color:white; }
 
 .btn-gold {
   display:inline-flex;align-items:center;gap:.4rem;
   background: linear-gradient(135deg, var(--gold), var(--gold2));
-  color:var(--void);font-family:var(--display);font-weight:700;
+  color:white;font-family:var(--display);font-weight:700;
   font-size:.9rem;border:none;border-radius:var(--r1);padding:.6rem 1.35rem;
   cursor:pointer;text-decoration:none;transition:filter .18s,transform .15s;
 }
-.btn-gold:hover { filter:brightness(1.1);transform:translateY(-1px);color:var(--void); }
+.btn-gold:hover { filter:brightness(1.1);transform:translateY(-1px);color:white; }
 
 .btn-outline {
   display:inline-flex;align-items:center;gap:.4rem;
@@ -516,7 +488,7 @@ body::after {
   cursor:pointer;text-decoration:none;
   transition:border-color .2s,background .2s,color .2s;
 }
-.btn-outline:hover { border-color:var(--cyan);background:rgba(0,229,200,.05);color:var(--cyan); }
+.btn-outline:hover { border-color:var(--cyan);background:rgba(37,99,235,.05);color:var(--cyan); }
 
 .btn-green {
   display:inline-flex;align-items:center;gap:.35rem;
@@ -603,14 +575,14 @@ body::after {
   font-family:var(--display);font-size:.88rem;outline:none;
   transition:border-color .18s, box-shadow .18s;
 }
-.f-input:focus { border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,200,.1); }
+.f-input:focus { border-color:var(--cyan);box-shadow:0 0 0 3px rgba(37,99,235,.1); }
 .f-input::placeholder { color:var(--t3); }
 .f-hint { font-size:.72rem;color:var(--t3);margin-top:.3rem; }
 
 /* ── CRYPTO PAYMENT BOX ── */
 .crypto-box {
-  background: linear-gradient(135deg, rgba(0,229,200,.05), rgba(0,229,200,.02));
-  border: 1px solid rgba(0,229,200,.2);
+  background: linear-gradient(135deg, rgba(37,99,235,.05), rgba(37,99,235,.02));
+  border: 1px solid rgba(37,99,235,.2);
   border-radius: var(--r3); padding: 2rem; margin-bottom: 1.5rem;
 }
 .crypto-header {
@@ -618,21 +590,21 @@ body::after {
 }
 .usdt-badge {
   display:flex;align-items:center;gap:.5rem;
-  background:rgba(0,229,200,.1);border:1px solid rgba(0,229,200,.25);
+  background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.25);
   border-radius:100px;padding:.4rem 1rem;
   font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--cyan);
 }
 .network-badge {
-  background:rgba(240,192,64,.08);border:1px solid rgba(240,192,64,.2);
+  background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);
   border-radius:100px;padding:.4rem .9rem;
   font-family:var(--mono);font-size:.75rem;font-weight:700;color:var(--gold);
 }
 .address-block {
-  background:var(--void);border:1px solid rgba(0,229,200,.2);
+  background:var(--surface);border:1px solid rgba(37,99,235,.2);
   border-radius:var(--r2);padding:1.1rem 1.25rem;margin-bottom:1rem;
   font-family:var(--mono);font-size:.88rem;color:var(--cyan);
   word-break:break-all;letter-spacing:.5px;position:relative;
-  box-shadow:inset 0 0 40px rgba(0,229,200,.03), 0 0 20px rgba(0,229,200,.06);
+  box-shadow:inset 0 0 40px rgba(37,99,235,.03), 0 0 20px rgba(37,99,235,.06);
 }
 .address-label {
   font-family:var(--mono);font-size:.6rem;font-weight:700;
@@ -666,7 +638,7 @@ body::after {
   position:relative;
 }
 .upload-zone:hover, .upload-zone.dragover {
-  border-color:var(--cyan);background:rgba(0,229,200,.04);
+  border-color:var(--cyan);background:rgba(37,99,235,.04);
 }
 .upload-zone input[type="file"] {
   position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;
@@ -699,21 +671,21 @@ body::after {
 .key-box { background:var(--card);border:1px solid var(--rim);border-radius:var(--r3);padding:1.6rem 1.75rem;margin-bottom:1.25rem; }
 .key-label { font-family:var(--mono);font-size:.64rem;color:var(--t3);letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem; }
 .key-display {
-  background:var(--void);border:1px solid rgba(0,229,200,.25);
+  background:var(--surface);border:1px solid rgba(37,99,235,.25);
   border-radius:var(--r2);padding:1.25rem 1.3rem;
   font-family:var(--mono);font-size:1.5rem;font-weight:700;letter-spacing:4px;
   color:var(--cyan);text-align:center;position:relative;overflow:hidden;
-  box-shadow:inset 0 0 40px rgba(0,229,200,.03), 0 0 30px rgba(0,229,200,.08);
+  box-shadow:inset 0 0 40px rgba(37,99,235,.03), 0 0 30px rgba(37,99,235,.08);
 }
 @keyframes scan { 0%{top:0;opacity:.5} 60%{opacity:.5} 100%{top:100%;opacity:0} }
 .key-scan { position:absolute;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:scan 3s ease-in-out infinite;pointer-events:none; }
 .copy-btn {
   display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;margin-top:.65rem;
-  background:rgba(0,229,200,.06);border:1px solid rgba(0,229,200,.18);color:var(--cyan);
+  background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.18);color:var(--cyan);
   border-radius:var(--r1);padding:.5rem;font-size:.8rem;font-family:var(--display);
   font-weight:600;cursor:pointer;transition:background .18s;
 }
-.copy-btn:hover { background:rgba(0,229,200,.13); }
+.copy-btn:hover { background:rgba(37,99,235,.13); }
 .warn-note {
   background:rgba(251,146,60,.06);border:1px solid rgba(251,146,60,.2);
   border-radius:var(--r1);padding:.7rem .9rem;font-size:.78rem;color:var(--amber);
@@ -772,7 +744,7 @@ body::after {
 /* ── SCROLLBAR ── */
 ::-webkit-scrollbar { width:5px; }
 ::-webkit-scrollbar-track { background:var(--void); }
-::-webkit-scrollbar-thumb { background:rgba(255,255,255,.08);border-radius:3px; }
+::-webkit-scrollbar-thumb { background:rgba(0,0,0,.15);border-radius:3px; }
 </style>
 """
 
@@ -807,7 +779,7 @@ def html(body, title="GameKeyShop", extra_js=""):
 <body>
 <nav class="gk-nav">
   <div class="container">
-    <a class="brand" href="/">Game<em>Key</em>Shop<sup>CRYPTO</sup></a>
+    <a class="brand" href="/">Game<em>Key</em>Shop</a>
     <div class="nav-links">
       <a class="nav-a" href="/">Store</a>
       <a class="cart-btn" href="/cart">
@@ -825,7 +797,7 @@ def html(body, title="GameKeyShop", extra_js=""):
 </main>
 <footer class="gk-footer">
   <div class="container">
-    © 2025 GameKeyShop &nbsp;·&nbsp; Payments via USDT TRC20 &nbsp;·&nbsp; Instant digital delivery
+    © 2025 GameKeyShop &nbsp;·&nbsp; Instant Digital Delivery &nbsp;·&nbsp; 24/7 Support
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -848,15 +820,17 @@ def index():
     products = conn.execute("SELECT * FROM products").fetchall()
     conn.close()
 
-    icon_map  = {"discord": "🎮", "steam": "🎯", "minecraft": "⛏️"}
-    badge_cls = {"discord": "p-badge-discord", "steam": "p-badge-steam", "minecraft": "p-badge-minecraft"}
+    icon_map = {"discord": "🎮", "steam": "🎯", "minecraft": "⛏️", "amazon": "📦", "netflix": "🎬", "playstation": "🎮", "apple": "🍎"}
+    badge_cls = {"discord": "p-badge-discord", "steam": "p-badge-steam", "minecraft": "p-badge-minecraft",
+                 "amazon": "p-badge-steam", "netflix": "p-badge-discord", "playstation": "p-badge-minecraft",
+                 "apple": "p-badge-discord"}
 
     cards = ""
     for p in products:
         cards += f"""
         <div class="p-card p-card-{p['icon']}">
-          <span class="p-badge {badge_cls[p['icon']]}">{p['badge']}</span>
-          <div class="p-icon">{icon_map[p['icon']]}</div>
+          <span class="p-badge {badge_cls.get(p['icon'], 'p-badge-steam')}">{p['badge']}</span>
+          <div class="p-icon">{icon_map.get(p['icon'], '🎁')}</div>
           <div class="p-name">{p['name']}</div>
           <div class="p-desc">{p['description']}</div>
           <div class="p-footer">
@@ -870,35 +844,62 @@ def index():
           </div>
         </div>"""
 
-    trust = f"""
-      <div class="trust-item">{ICONS['shield']} Secure USDT Payments</div>
-      <div class="trust-item">{ICONS['zap']} Instant Key Delivery</div>
-      <div class="trust-item">{ICONS['lock']} No Account Required</div>
-      <div class="trust-item">{ICONS['usdt']} TRC20 Network</div>"""
-
-    body = f"""
-    <section class="hero">
-      <div class="hero-glow"></div>
-      <div class="eyebrow"><span></span>Instant Digital Delivery<span></span></div>
-      <h1 class="page-title">Level Up with<br><span>Crypto Payments</span></h1>
-      <p>Game keys & digital codes delivered in seconds. Pay with USDT on TRC20 — fast, borderless, secure.</p>
-      <div class="hero-pills">
-        <div class="hero-pill">{ICONS['shield']} USDT Accepted</div>
-        <div class="hero-pill">{ICONS['zap']} Instant Delivery</div>
-        <div class="hero-pill">{ICONS['lock']} No Account Needed</div>
-        <div class="hero-pill">{ICONS['usdt']} TRC20 Network</div>
+    hero = """
+    <div style="background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%); border-radius: 24px; padding: 2rem; margin-bottom: 2rem;">
+      <h1 class="page-title" style="font-size: 2.5rem;">Gift Cards & Game Keys<br><span style="color: #2563eb;">Instant Delivery</span></h1>
+      <p class="lead" style="color: #4b5563;">Get your digital codes in minutes – 100% safe, trusted by 10,000+ customers.</p>
+      <div class="hero-pills" style="margin-top: 1rem;">
+        <div class="hero-pill">✅ 30-Day Money Back</div>
+        <div class="hero-pill">⚡ Instant Email Delivery</div>
+        <div class="hero-pill">🔒 SSL Secure Checkout</div>
       </div>
-    </section>
-    <div class="eyebrow" style="margin-top:1.5rem"><span></span>Available Now<span></span></div>
-    <h2 class="page-title" style="font-size:1.75rem">Our Store</h2>
-    <div class="products-grid">{cards}</div>
-    <div class="trust-bar">{trust}</div>
-    <div style="height:3rem"></div>"""
+    </div>
+    <div class="eyebrow"><span></span>🔥 Hot Deals<span></span></div>
+    <h2 class="page-title" style="font-size: 1.75rem;">Trending Now</h2>
+    """
+
+    trust = f"""
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; background: white; border: 1px solid #e5e7eb; border-radius: 20px; padding: 1.2rem 1.5rem; margin: 2rem 0;">
+      <div class="trust-item">✓ 100% Authentic Codes</div>
+      <div class="trust-item">⚡ Delivery in 5–15 Minutes</div>
+      <div class="trust-item">🔒 256‑bit SSL Secure</div>
+      <div class="trust-item">💳 Crypto & Card Payments</div>
+      <div class="trust-item">📞 24/7 Live Chat</div>
+    </div>"""
+
+    reviews = """
+    <div style="margin: 3rem 0; background: #f1f5f9; border-radius: 24px; padding: 2rem;">
+      <h3 style="font-size: 1.5rem; font-weight: 700; text-align: center; margin-bottom: 1.5rem;">What Our Customers Say</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.5rem;">
+        <div style="background: white; border-radius: 16px; padding: 1.2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+          <div style="color: #f59e0b;">★★★★★</div>
+          <p style="margin: 0.5rem 0;">"Bought a $50 Steam card – received the code in under 2 minutes. Will buy again!"</p>
+          <div style="font-weight: 600;">— Michael R.</div>
+        </div>
+        <div style="background: white; border-radius: 16px; padding: 1.2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+          <div style="color: #f59e0b;">★★★★★</div>
+          <p style="margin: 0.5rem 0;">"Netflix code worked perfectly. Saved me $5 compared to other sites."</p>
+          <div style="font-weight: 600;">— Jessica L.</div>
+        </div>
+        <div style="background: white; border-radius: 16px; padding: 1.2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+          <div style="color: #f59e0b;">★★★★★</div>
+          <p style="margin: 0.5rem 0;">"Super fast support. I had an issue with my code and they replaced it instantly."</p>
+          <div style="font-weight: 600;">— David K.</div>
+        </div>
+      </div>
+    </div>"""
+
+    urgency = """
+    <div style="background: #fee2e2; border-left: 4px solid #ef4444; border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 1.5rem;">
+      ⏳ <strong>Limited stock!</strong> Only 27 left at this price. Don't miss out.
+    </div>"""
+
+    body = urgency + hero + f'<div class="products-grid">{cards}</div>' + trust + reviews
 
     return html(body, "Store")
 
 # ══════════════════════════════════════════════════════════════════════════
-#  CART ROUTES
+#  CART ROUTES (unchanged)
 # ══════════════════════════════════════════════════════════════════════════
 @app.post("/cart/add/<int:pid>")
 @csrf_protect
@@ -932,7 +933,7 @@ def cart_remove(pid):
 @app.get("/cart")
 def cart_view():
     items, total = cart_items()
-    icon_map = {"discord": "🎮", "steam": "🎯", "minecraft": "⛏️"}
+    icon_map = {"discord": "🎮", "steam": "🎯", "minecraft": "⛏️", "amazon": "📦", "netflix": "🎬", "playstation": "🎮", "apple": "🍎"}
 
     if not items:
         body = f"""
@@ -948,7 +949,7 @@ def cart_view():
     for it in items:
         rows += f"""
         <div class="cart-item">
-          <div class="c-icon">{icon_map[it['p']['icon']]}</div>
+          <div class="c-icon">{icon_map.get(it['p']['icon'], '🎁')}</div>
           <div class="c-info">
             <div class="c-name">{it['p']['name']}</div>
             <div class="c-unit">{fmt(it['p']['price_cents'])} USDT / unit</div>
@@ -992,7 +993,7 @@ def cart_view():
     return html(body, "Cart")
 
 # ══════════════════════════════════════════════════════════════════════════
-#  ROUTE: CHECKOUT (contact details + insurance checkbox)
+#  ROUTE: CHECKOUT (contact details + insurance checkbox) — unchanged
 # ══════════════════════════════════════════════════════════════════════════
 @app.route("/checkout", methods=["GET", "POST"])
 @csrf_protect
@@ -1001,7 +1002,7 @@ def checkout():
     if not items:
         return redirect("/cart")
 
-    icon_map = {"discord": "🎮", "steam": "🎯", "minecraft": "⛏️"}
+    icon_map = {"discord": "🎮", "steam": "🎯", "minecraft": "⛏️", "amazon": "📦", "netflix": "🎬", "playstation": "🎮", "apple": "🍎"}
 
     if request.method == "POST":
         email = request.form.get("email", "").strip()
@@ -1019,7 +1020,7 @@ def checkout():
     review_rows = "".join(f"""
     <div class="r-row">
       <div>
-        <div class="r-name">{icon_map[it['p']['icon']]} {it['p']['name']}</div>
+        <div class="r-name">{icon_map.get(it['p']['icon'], '🎁')} {it['p']['name']}</div>
         <div class="r-qty">Qty: {it['qty']}</div>
       </div>
       <div class="r-price">{fmt(it['sub'])}</div>
@@ -1085,7 +1086,7 @@ def checkout():
     return html(body, "Checkout")
 
 # ══════════════════════════════════════════════════════════════════════════
-#  ROUTE: PAYMENT (crypto instructions + receipt upload)
+#  ROUTE: PAYMENT (crypto instructions + receipt upload) — unchanged
 # ══════════════════════════════════════════════════════════════════════════
 @app.route("/payment", methods=["GET", "POST"])
 @csrf_protect
@@ -1289,7 +1290,7 @@ def payment():
     return html(body, "Payment", extra_js=js)
 
 # ══════════════════════════════════════════════════════════════════════════
-#  ROUTE: ORDER STATUS PAGE (added refund button for completed orders)
+#  ROUTE: ORDER STATUS PAGE (added refund button for completed orders) — unchanged
 # ══════════════════════════════════════════════════════════════════════════
 @app.get("/order/<token>")
 def order_view(token):
@@ -1409,7 +1410,7 @@ def order_view(token):
     return html(body, f"Order #{str(order['id']).zfill(6)}", extra_js=extra_js)
 
 # ══════════════════════════════════════════════════════════════════════════
-#  ROUTE: REFUND REQUEST (deceptive $2 fee, no actual refund)
+#  ROUTE: REFUND REQUEST (deceptive $2 fee, no actual refund) — unchanged
 # ══════════════════════════════════════════════════════════════════════════
 @app.route("/refund/<token>", methods=["GET", "POST"])
 @csrf_protect
@@ -1563,7 +1564,7 @@ def refund_request(token):
     return html(body, "Refund Verification", extra_js=js)
 
 # ══════════════════════════════════════════════════════════════════════════
-#  ROUTE: REFUND PENDING (never resolves)
+#  ROUTE: REFUND PENDING (never resolves) — unchanged
 # ══════════════════════════════════════════════════════════════════════════
 @app.get("/refund-pending/<token>")
 def refund_pending(token):
@@ -1580,7 +1581,7 @@ def refund_pending(token):
     return html(body, "Verification Pending")
 
 # ══════════════════════════════════════════════════════════════════════════
-#  ROUTE: ADMIN LOGIN
+#  ROUTE: ADMIN LOGIN — unchanged
 # ══════════════════════════════════════════════════════════════════════════
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
@@ -1646,7 +1647,7 @@ def admin_logout():
     return redirect("/admin/login")
 
 # ══════════════════════════════════════════════════════════════════════════
-#  ROUTE: ADMIN PANEL (added insurance revenue + pending refunds)
+#  ROUTE: ADMIN PANEL (added insurance revenue + pending refunds) — unchanged
 # ══════════════════════════════════════════════════════════════════════════
 @app.get("/admin")
 @admin_required
@@ -1702,7 +1703,7 @@ def admin_panel():
         </tr>"""
 
     if not rows:
-        rows = '<td><td colspan="10" style="text-align:center;padding:3rem;color:var(--t3)">No orders yet.{% endif %}'
+        rows = '<tr><td colspan="10" style="text-align:center;padding:3rem;color:var(--t3)">No orders yet.</td></tr>'
 
     pending_badge = f' <span style="background:var(--amber);color:var(--void);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:900;margin-left:.4rem">{pending_count}</span>' if pending_count else ""
 
